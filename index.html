@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Birthday Surprise For Saranyu</title>
+  <meta name="description" content="A personalized interactive birthday surprise gift." />
+
+  <!-- Google Fonts: Elegant Display, Handwritten Script, and Rounded Body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Ambient Floating Pastel Decorations (Hearts, Stars, Sparkles, Balloons, Flowers) -->
+  <div id="ambient-layer" class="ambient-layer" aria-hidden="true"></div>
+
+  <!-- High-FPS Pastel Confetti Canvas -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Stage Progress Indicator -->
+  <header class="stage-header" aria-label="Birthday journey progress">
+    <button
+      id="back-btn"
+      class="nav-pill back-pill"
+      type="button"
+      aria-label="Go back to previous page"
+      hidden
+    >
+      <span aria-hidden="true">←</span> Back
+    </button>
+
+    <nav class="stage-dots" aria-label="Surprise stages">
+      <button class="stage-dot is-active" type="button" data-go-page="1" aria-label="Page 1: Welcome" aria-current="step"></button>
+      <button class="stage-dot" type="button" data-go-page="2" aria-label="Page 2: The Surprise" disabled></button>
+      <button class="stage-dot" type="button" data-go-page="3" aria-label="Page 3: The Birthday Letter" disabled></button>
+      <button class="stage-dot" type="button" data-go-page="4" aria-label="Page 4: Memories & Final Surprise" disabled></button>
+    </nav>
+
+    <div class="stage-badge" id="stage-badge" aria-live="polite">
+      Page 1 of 4
+    </div>
+  </header>
+
+  <main id="app" class="app-shell">
+    <!-- =========================================================
+         PAGE 1 – BIRTHDAY WELCOME SCREEN
+         ========================================================= -->
+    <section
+      id="page-1"
+      class="page page-welcome is-active"
+      data-page="1"
+      aria-labelledby="welcome-heading"
+    >
+      <div class="page-inner welcome-layout">
+        <!-- Decorative Top Balloons & Sparkles -->
+        <div class="welcome-decor-top" aria-hidden="true">
+          <svg class="balloon balloon-pink float-slow" viewBox="0 0 80 110" fill="none">
+            <path d="M40 78 C36 92, 44 98, 39 109" stroke="#D99CB8" stroke-width="1.6" stroke-linecap="round"/>
+            <ellipse cx="40" cy="40" rx="28" ry="34" fill="url(#gradPink)"/>
+            <ellipse cx="30" cy="27" rx="6" ry="11" transform="rotate(-20 30 27)" fill="rgba(255,255,255,0.45)"/>
+            <path d="M36 74 L44 74 L40 79 Z" fill="#F29BC0"/>
+            <defs>
+              <linearGradient id="gradPink" x1="15" y1="10" x2="65" y2="74" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFE3F0"/>
+                <stop offset="1" stop-color="#F7A8C9"/>
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <div class="welcome-tag-pill">
+            <span class="sparkle-icon" aria-hidden="true">✦</span>
+            <span id="welcome-date-tag">[BIRTHDAY_DATE]</span>
+            <span class="sparkle-icon" aria-hidden="true">✦</span>
+          </div>
+
+          <svg class="balloon balloon-blue float-slow-delay" viewBox="0 0 80 110" fill="none">
+            <path d="M40 78 C44 92, 36 98, 41 109" stroke="#8FBAD9" stroke-width="1.6" stroke-linecap="round"/>
+            <ellipse cx="40" cy="40" rx="28" ry="34" fill="url(#gradBlue)"/>
+            <ellipse cx="30" cy="27" rx="6" ry="11" transform="rotate(-20 30 27)" fill="rgba(255,255,255,0.5)"/>
+            <path d="M36 74 L44 74 L40 79 Z" fill="#9BCFF5"/>
+            <defs>
+              <linearGradient id="gradBlue" x1="15" y1="10" x2="65" y2="74" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#EAF6FF"/>
+                <stop offset="1" stop-color="#A7D8FA"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <!-- Main Welcome Card -->
+        <div class="glass-card welcome-hero-card">
+          <div class="mini-crown-emblem" aria-hidden="true">
+            <svg viewBox="0 0 64 44" fill="none">
+              <path d="M8 34 L4 12 L20 22 L32 6 L44 22 L60 12 L56 34 Z" fill="#FFE6F1" stroke="#E089B1" stroke-width="2.2" stroke-linejoin="round"/>
+              <circle cx="4" cy="10" r="3" fill="#C4B0F7"/>
+              <circle cx="32" cy="5" r="3.5" fill="#F7A8C9"/>
+              <circle cx="60" cy="10" r="3" fill="#A7D8FA"/>
+              <rect x="8" y="34" width="48" height="6" rx="3" fill="#E9D8FD" stroke="#E089B1" stroke-width="1.8"/>
+            </svg>
+          </div>
+
+          <p class="eyebrow-script" id="welcome-eyebrow">A Special Delivery For</p>
+          <h1 id="welcome-heading" class="hero-title">
+            Happy Birthday, <span class="highlight-name" id="welcome-friend-name">[Friend's Name]</span>!
+          </h1>
+          <p class="hero-subtitle" id="welcome-subtitle">
+            [Subtitle placeholder: A little pastel corner of the internet made just for your special day.]
+          </p>
+
+          <!-- Attractive Birthday-Themed Preview Cards -->
+          <div class="welcome-preview-grid" aria-label="What awaits inside">
+            <article class="mini-keepsake-card card-pink">
+              <span class="mini-card-icon" aria-hidden="true">🎀</span>
+              <h2 class="mini-card-title">[Card 1 Title]</h2>
+              <p class="mini-card-desc" id="welcome-card-1">[Milestone / Age / Tagline placeholder]</p>
+            </article>
+            <article class="mini-keepsake-card card-lavender">
+              <span class="mini-card-icon" aria-hidden="true">💌</span>
+              <h2 class="mini-card-title">[Card 2 Title]</h2>
+              <p class="mini-card-desc" id="welcome-card-2">[A sealed letter waiting inside]</p>
+            </article>
+            <article class="mini-keepsake-card card-blue">
+              <span class="mini-card-icon" aria-hidden="true">📸</span>
+              <h2 class="mini-card-title">[Card 3 Title]</h2>
+              <p class="mini-card-desc" id="welcome-card-3">[Photos, laughs &amp; a final wish]</p>
+            </article>
+          </div>
+
+          <!-- Primary CTA Button -->
+          <div class="cta-wrap">
+            <button id="btn-page-1" class="btn-primary btn-glow" type="button">
+              <span class="btn-sparkle" aria-hidden="true">✨</span>
+              <span>CLICK ME!</span>
+              <span class="btn-sparkle" aria-hidden="true">✨</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 2 – THE SURPRISE SCREEN
+         ========================================================= -->
+    <section
+      id="page-2"
+      class="page page-surprise"
+      data-page="2"
+      aria-labelledby="surprise-heading"
+      hidden
+    >
+      <div class="page-inner surprise-layout">
+        <div class="glass-card surprise-card">
+          <p class="eyebrow-script">Wait a second...</p>
+          <h1 id="surprise-heading" class="section-title surprise-title">
+            Hehe! You thought that was all?
+          </h1>
+          <p class="surprise-subtitle" id="surprise-subtitle">
+            [Playful teaser placeholder: Oh no, your real birthday surprise is sealed right inside this gift!]
+          </p>
+
+          <!-- Interactive Animated Gift Box + Floating Heart SVG -->
+          <div class="gift-stage">
+            <button
+              id="interactive-gift-btn"
+              class="gift-interactive-wrap"
+              type="button"
+              aria-label="Tap the gift box for a little sparkle wiggle"
+            >
+              <span class="gift-halo" aria-hidden="true"></span>
+              <svg class="gift-svg" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+                <!-- Floating Mini Hearts -->
+                <path class="gift-heart h1" d="M40 48 C40 42, 49 42, 49 48 C49 42, 58 42, 58 48 C58 55, 49 61, 49 61 C49 61, 40 55, 40 48 Z" fill="#F7A8C9"/>
+                <path class="gift-heart h2" d="M126 38 C126 33, 133 33, 133 38 C133 33, 140 33, 140 38 C140 44, 133 49, 133 49 C133 49, 126 44, 126 38 Z" fill="#C4B0F7"/>
+                <circle class="gift-sparkle s1" cx="28" cy="78" r="4" fill="#A7D8FA"/>
+                <circle class="gift-sparkle s2" cx="152" cy="72" r="3.5" fill="#F7A8C9"/>
+
+                <!-- Soft Shadow -->
+                <ellipse cx="90" cy="154" rx="52" ry="9" fill="rgba(164, 127, 168, 0.18)"/>
+
+                <!-- Gift Box Base -->
+                <rect x="42" y="78" width="96" height="72" rx="12" fill="#FFFDF9" stroke="#E2B5CF" stroke-width="2.5"/>
+                <rect x="42" y="78" width="96" height="72" rx="12" fill="url(#giftBaseGrad)" opacity="0.65"/>
+                <!-- Vertical Ribbon -->
+                <rect x="81" y="78" width="18" height="72" fill="#F7A8C9"/>
+                <rect x="88" y="78" width="4" height="72" fill="#FFE8F2" opacity="0.6"/>
+
+                <!-- Gift Box Lid -->
+                <g class="gift-lid">
+                  <rect x="34" y="56" width="112" height="26" rx="9" fill="#FFF7FB" stroke="#DF9EC0" stroke-width="2.5"/>
+                  <rect x="81" y="56" width="18" height="26" fill="#F493BE"/>
+                  <!-- Bow Loops -->
+                  <path d="M90 56 C72 34, 48 40, 56 54 C61 61, 78 58, 90 56 Z" fill="#FAD2E5" stroke="#E089B1" stroke-width="2.2"/>
+                  <path d="M90 56 C108 34, 132 40, 124 54 C119 61, 102 58, 90 56 Z" fill="#E6D9FF" stroke="#B69CEB" stroke-width="2.2"/>
+                  <circle cx="90" cy="55" r="8" fill="#F7A8C9" stroke="#E089B1" stroke-width="2"/>
+                </g>
+
+                <defs>
+                  <linearGradient id="giftBaseGrad" x1="42" y1="78" x2="138" y2="150" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FFE9F4"/>
+                    <stop offset="1" stop-color="#EAE3FF"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span class="gift-hint" id="gift-hint">Tap the gift for a little wiggle!</span>
+            </button>
+          </div>
+
+          <div class="cta-wrap">
+            <button id="btn-page-2" class="btn-primary btn-glow" type="button">
+              <span aria-hidden="true">💌</span>
+              <span>PRESS ME TO VIEW THE LETTER</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 3 – THE BIRTHDAY LETTER
+         ========================================================= -->
+    <section
+      id="page-3"
+      class="page page-letter"
+      data-page="3"
+      aria-labelledby="letter-stage-heading"
+      hidden
+    >
+      <div class="page-inner letter-layout">
+        <div class="letter-stage-intro">
+          <p class="eyebrow-script">Chapter Three</p>
+          <h1 id="letter-stage-heading" class="section-title">A Letter Sealed For You</h1>
+          <p class="section-helper" id="envelope-instruction">
+            Tap the wax-sealed envelope below to open your birthday letter.
+          </p>
+        </div>
+
+        <!-- Envelope + Animated Letter Container -->
+        <div class="envelope-scene" id="envelope-scene">
+          <!-- Decorative Corner Pressed Flowers / Stars -->
+          <div class="letter-ornament ornament-left" aria-hidden="true">✿</div>
+          <div class="letter-ornament ornament-right" aria-hidden="true">✦</div>
+
+          <!-- Interactive Envelope -->
+          <div
+            id="envelope-wrapper"
+            class="envelope-wrapper"
+            role="button"
+            tabindex="0"
+            aria-label="Open birthday envelope"
+            aria-expanded="false"
+          >
+            <div class="envelope-back"></div>
+
+            <!-- Rising Letter Peek Inside Envelope -->
+            <div class="envelope-letter-peek" aria-hidden="true">
+              <div class="peek-lines">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <!-- Front Envelope Pocket -->
+            <div class="envelope-front">
+              <div class="envelope-label">
+                <span class="label-to">To:</span>
+                <span class="label-name" id="envelope-to-name">[Friend's Name]</span>
+              </div>
+            </div>
+
+            <!-- 3D Top Flap -->
+            <div class="envelope-flap"></div>
+
+            <!-- Wax Seal -->
+            <div class="wax-seal" aria-hidden="true">
+              <span class="wax-seal-heart">♥</span>
+            </div>
+          </div>
+
+          <button id="open-envelope-btn" class="btn-secondary open-envelope-btn" type="button">
+            Open Envelope ✨
+          </button>
+        </div>
+
+        <!-- Realistic Stationery Letter Paper (Revealed after opening) -->
+        <article
+          id="letter-paper-card"
+          class="letter-paper"
+          aria-label="Personalized birthday letter"
+          hidden
+        >
+          <div class="paper-tape tape-left" aria-hidden="true"></div>
+          <div class="paper-tape tape-right" aria-hidden="true"></div>
+
+          <header class="letter-paper-header">
+            <span class="letter-date" id="letter-date">[BIRTHDAY_DATE]</span>
+            <h2 class="letter-heading" id="letter-heading">Dearest [Friend's Name],</h2>
+          </header>
+
+          <div
+            id="letter-body"
+            class="letter-body"
+            aria-live="polite"
+          ></div>
+
+          <footer class="letter-paper-footer" id="letter-footer" hidden>
+            <p class="letter-signoff" id="letter-signoff">[With all my love,]</p>
+            <p class="letter-signature" id="letter-signature">[Your Name]</p>
+          </footer>
+
+          <div class="letter-controls">
+            <button id="skip-typing-btn" class="btn-text" type="button">
+              Show full letter instantly
+            </button>
+            <button id="replay-typing-btn" class="btn-text" type="button" hidden>
+              Replay text reveal ↻
+            </button>
+          </div>
+        </article>
+
+        <div class="cta-wrap letter-next-wrap" id="letter-next-wrap" hidden>
+          <button id="btn-page-3" class="btn-primary btn-glow" type="button">
+            <span>Open Our Memories &amp; Final Surprise</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 4 – MEMORIES AND FINAL SURPRISE
+         ========================================================= -->
+    <section
+      id="page-4"
+      class="page page-memories"
+      data-page="4"
+      aria-labelledby="memories-heading"
+      hidden
+    >
+      <div class="page-inner memories-layout">
+        <!-- Page 4 Header -->
+        <header class="memories-hero">
+          <p class="eyebrow-script">Chapter Four</p>
+          <h1 id="memories-heading" class="section-title">
+            Our Little Keepsake Box
+          </h1>
+          <p class="section-helper" id="memories-subtitle">
+            [Subtitle placeholder: Photos, moments, inside jokes, and a final birthday wish for Friend's Name.]
+          </p>
+        </header>
+
+        <!-- 1. Polaroid Photo Gallery -->
+        <section class="memories-block" aria-labelledby="gallery-title">
+          <div class="block-header">
+            <span class="block-pill">📸 Snapshot Gallery</span>
+            <h2 id="gallery-title" class="block-title">Moments Captured in Polaroids</h2>
+            <p class="block-desc">Click any Polaroid to view it up close.</p>
+          </div>
+          <div id="polaroid-grid" class="polaroid-grid"></div>
+        </section>
+
+        <!-- 2. Your Fav Words -->
+        <section class="memories-block" aria-labelledby="fav-words-title">
+          <div class="block-header">
+            <span class="block-pill pill-blue">💬 Signature Dialogues</span>
+            <h2 id="fav-words-title" class="block-title">Your Fav Words</h2>
+            <p class="block-desc">Tap any card — we can literally hear these in your voice.</p>
+          </div>
+          <div id="fav-words-grid" class="fav-words-grid"></div>
+        </section>
+
+        <!-- 3. Special Interaction: SARANYA × DHONI MODE -->
+        <section class="memories-block dhoni-block" aria-labelledby="dhoni-section-title">
+          <div class="block-header">
+            <span class="block-pill pill-csk">🏏 Saranya × Dhoni Mode</span>
+            <h2 id="dhoni-section-title" class="block-title">One Special Question</h2>
+            <p class="block-desc">Watch what happens the moment this message is sent.</p>
+          </div>
+
+          <div id="dhoni-stage" class="dhoni-stage">
+            <!-- Stadium Floodlights, Floating Hearts & Golden Sparkles (ignite on Dhoni Mode) -->
+            <div class="stadium-lights" aria-hidden="true">
+              <span class="floodlight fl-left"></span>
+              <span class="floodlight fl-right"></span>
+            </div>
+            <div class="stadium-hearts" id="stadium-hearts" aria-hidden="true"></div>
+            <div class="stadium-pitch-arc" aria-hidden="true"></div>
+
+            <div class="dhoni-conversation">
+              <!-- Step 1: Saranya's Chat-Style Message Bubble -->
+              <div id="saranya-chat-row" class="chat-row chat-incoming">
+                <div class="chat-avatar" aria-hidden="true">S</div>
+                <div class="chat-bubble saranya-bubble">
+                  <span id="dhoni-sender-name" class="chat-sender">SARANYA:</span>
+                  <p id="dhoni-question-text" class="chat-message" aria-live="polite"></p>
+                </div>
+              </div>
+
+              <!-- Step 2–4: Automatic Dhoni Mode Stadium Reveal -->
+              <div id="dhoni-reveal-view" class="dhoni-reveal-view" hidden>
+                <div class="dhoni-mode-badge" id="dhoni-mode-badge">
+                  DHONI MODE ACTIVATED 🦁💛
+                </div>
+
+                <!-- Dhoni-Inspired #7 Batsman Silhouette Illustration -->
+                <div class="dhoni-silhouette-wrap" aria-hidden="true">
+                  <svg class="dhoni-silhouette-svg" viewBox="0 0 220 150" fill="none">
+                    <circle cx="110" cy="72" r="56" fill="url(#cskGlow)" opacity="0.35"/>
+                    <path d="M150 48 Q178 24 204 16" stroke="#FFE14D" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+                    <circle cx="204" cy="16" r="6" fill="#F9CD05"/>
+                    <rect x="44" y="88" width="4" height="44" rx="2" fill="#FDE68A" opacity="0.85"/>
+                    <rect x="52" y="88" width="4" height="44" rx="2" fill="#FDE68A" opacity="0.85"/>
+                    <rect x="60" y="88" width="4" height="44" rx="2" fill="#FDE68A" opacity="0.85"/>
+                    <rect x="43" y="85" width="22" height="3" rx="1.5" fill="#F9CD05"/>
+                    <circle cx="105" cy="36" r="11" fill="#F9CD05"/>
+                    <path d="M111 33 L119 36 L112 40 Z" fill="#1E3A8A"/>
+                    <path d="M96 49 Q108 45 118 52 L114 86 L92 85 Z" fill="#F9CD05"/>
+                    <text x="100" y="72" fill="#0F2557" font-family="sans-serif" font-size="14" font-weight="900">7</text>
+                    <path d="M94 84 L82 128 L92 130 L103 92 L115 128 L125 126 L114 84 Z" fill="#FACC15"/>
+                    <path d="M98 52 L82 62 L92 68 L108 58" stroke="#F9CD05" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M115 54 L132 46" stroke="#F9CD05" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M131 46 L166 20 L172 27 L137 53 Z" fill="#FFFDF7" stroke="#F59E0B" stroke-width="1.5"/>
+                    <defs>
+                      <radialGradient id="cskGlow" cx="0.5" cy="0.5" r="0.5">
+                        <stop stop-color="#F9CD05"/>
+                        <stop offset="1" stop-color="#F9CD05" stop-opacity="0"/>
+                      </radialGradient>
+                    </defs>
+                  </svg>
+                </div>
+
+                <h3 id="dhoni-reveal-headline" class="dhoni-reveal-headline">
+                  DEFINITELY NOT!!! 💛
+                </h3>
+                <p id="dhoni-reveal-subtext" class="dhoni-reveal-subtext">
+                  Once you're in my team, you're always in my team! No retirement from this love. 🥹💛
+                </p>
+                <p id="dhoni-reveal-signature" class="dhoni-reveal-signature">
+                  — YOUR THALA FOREVER ❤️
+                </p>
+                <p id="dhoni-reveal-note" class="dhoni-reveal-note">
+                  A fictional Dhoni-inspired birthday interaction made with love by Tharun
+                </p>
+
+                <div class="dhoni-reveal-actions">
+                  <button id="dhoni-replay-btn" class="btn-dhoni-replay" type="button">
+                    Replay Dhoni Mode ↻
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Final Birthday Cake Wish (No closing words) -->
+        <section class="memories-block final-surprise-block" aria-labelledby="final-surprise-title">
+          <div class="glass-card final-surprise-card">
+            <span class="block-pill pill-gold">🎂 Make a Birthday Wish</span>
+            <h2 id="final-surprise-title" class="block-title">Blow Out the Candles, Saranyu!</h2>
+            <p class="block-desc" id="wish-prompt">
+              Tap the glowing candles on the cake (or press the button below) to celebrate!
+            </p>
+
+            <!-- Interactive SVG Birthday Cake with Clickable Candles -->
+            <div class="cake-stage">
+              <svg id="birthday-cake-svg" class="birthday-cake-svg" viewBox="0 0 240 200" fill="none" role="img" aria-label="Birthday cake with three glowing candles">
+                <ellipse cx="120" cy="176" rx="86" ry="12" fill="rgba(176, 134, 178, 0.2)"/>
+                <!-- Plate -->
+                <ellipse cx="120" cy="170" rx="80" ry="10" fill="#FFFDF9" stroke="#E5C8DC" stroke-width="2"/>
+                <!-- Bottom Cake Tier -->
+                <rect x="52" y="114" width="136" height="54" rx="14" fill="#FFD9EA" stroke="#E7A2C3" stroke-width="2.2"/>
+                <!-- Frosting Drips -->
+                <path d="M52 124 Q65 138 78 124 Q92 140 106 124 Q120 140 134 124 Q148 138 162 124 Q175 136 188 124 L188 114 Q188 106 180 106 L60 106 Q52 106 52 114 Z" fill="#FFFDF9"/>
+                <!-- Top Cake Tier -->
+                <rect x="74" y="72" width="92" height="40" rx="12" fill="#EAE0FF" stroke="#C4B0F7" stroke-width="2.2"/>
+                <path d="M74 82 Q86 94 98 82 Q110 95 120 82 Q132 95 144 82 Q156 94 166 82 L166 72 Q166 66 158 66 L82 66 Q74 66 74 72 Z" fill="#FFFDF9"/>
+                <!-- Sprinkles -->
+                <circle cx="88" cy="146" r="3" fill="#A7D8FA"/>
+                <circle cx="120" cy="152" r="3" fill="#C4B0F7"/>
+                <circle cx="152" cy="145" r="3" fill="#FFFDF9"/>
+                <circle cx="104" cy="96" r="2.5" fill="#F7A8C9"/>
+                <circle cx="136" cy="97" r="2.5" fill="#A7D8FA"/>
+
+                <!-- Candles -->
+                <g class="cake-candle" data-candle="0" tabindex="0" role="button" aria-label="Blow out candle 1">
+                  <rect x="90" y="42" width="8" height="24" rx="3" fill="#A7D8FA" stroke="#7FB8E3" stroke-width="1.5"/>
+                  <g class="candle-flame">
+                    <path d="M94 23 C99 30, 99 38, 94 40 C89 38, 89 30, 94 23 Z" fill="#FFD166"/>
+                    <path d="M94 28 C96.5 32, 96.5 37, 94 38.5 C91.5 37, 91.5 32, 94 28 Z" fill="#FFF6CC"/>
+                  </g>
+                </g>
+
+                <g class="cake-candle" data-candle="1" tabindex="0" role="button" aria-label="Blow out candle 2">
+                  <rect x="116" y="38" width="8" height="28" rx="3" fill="#F7A8C9" stroke="#DF84AD" stroke-width="1.5"/>
+                  <g class="candle-flame">
+                    <path d="M120 19 C125 26, 125 34, 120 36 C115 34, 115 26, 120 19 Z" fill="#FFD166"/>
+                    <path d="M120 24 C122.5 28, 122.5 33, 120 34.5 C117.5 33, 117.5 28, 120 24 Z" fill="#FFF6CC"/>
+                  </g>
+                </g>
+
+                <g class="cake-candle" data-candle="2" tabindex="0" role="button" aria-label="Blow out candle 3">
+                  <rect x="142" y="42" width="8" height="24" rx="3" fill="#C4B0F7" stroke="#A68EEB" stroke-width="1.5"/>
+                  <g class="candle-flame">
+                    <path d="M146 23 C151 30, 151 38, 146 40 C141 38, 141 30, 146 23 Z" fill="#FFD166"/>
+                    <path d="M146 28 C148.5 32, 148.5 37, 146 38.5 C143.5 37, 143.5 32, 146 28 Z" fill="#FFF6CC"/>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="cta-wrap">
+              <button id="blow-candles-btn" class="btn-primary btn-glow" type="button">
+                <span aria-hidden="true">🕯️</span>
+                <span>Make a Wish &amp; Blow Out Candles</span>
+              </button>
+            </div>
+
+            <div id="final-celebrate-actions" class="closing-actions" hidden>
+              <button id="celebrate-again-btn" class="btn-secondary" type="button">
+                Pop More Confetti 🎉
+              </button>
+              <button id="replay-journey-btn" class="btn-text" type="button">
+                Replay from Page 1 ↻
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Polaroid Lightbox Modal -->
+  <div
+    id="photo-modal"
+    class="photo-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Photo preview"
+    hidden
+  >
+    <div class="photo-modal-backdrop" id="modal-backdrop"></div>
+    <div class="photo-modal-card">
+      <button id="modal-close-btn" class="modal-close-btn" type="button" aria-label="Close photo preview">
+        ✕
+      </button>
+      <div id="modal-image-wrap" class="modal-image-wrap"></div>
+    </div>
+  </div>
+
+  <!-- Scripts (ordered, zero-build-step compatible) -->
+  <script defer src="js/content.js"></script>
+  <script defer src="js/confetti.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
+
